@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Professional Education Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #1a365d;
+            color: white;
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, #1a365d, #2d5a8c);
+            color: white;
+            padding: 140px 2rem 100px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.3;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #c5a572;
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            background: #b08f5f;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 90px 2rem;
+            background: #f7f9fc;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+            color: #1a365d;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5a6c7d;
+            margin-bottom: 3.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            text-align: left;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid #c5a572;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: #1a365d;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #5a6c7d;
+            line-height: 1.7;
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 90px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e8eef3;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .course-image {
+            height: 220px;
+            background: linear-gradient(135deg, #2d5a8c 0%, #1a365d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            border-bottom: 3px solid #c5a572;
+        }
+
+        .course-content {
+            padding: 2rem;
+        }
+
+        .course-content h3 {
+            margin-bottom: 0.8rem;
+            color: #1a365d;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .course-content p {
+            color: #5a6c7d;
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+
+        .course-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e8eef3;
+            font-size: 0.95rem;
+            color: #5a6c7d;
+        }
+
+        .course-duration {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: #1a365d;
+            color: white;
+            padding: 90px 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #c5a572;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 90px 2rem;
+            background: #f7f9fc;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            border-left: 4px solid #c5a572;
+            position: relative;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #5a6c7d;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #1a365d;
+            font-size: 1rem;
+        }
+
+        .testimonial-role {
+            color: #5a6c7d;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 90px 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        /* Methodology Section */
+        .methodology {
+            padding: 90px 2rem;
+            background: white;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .methodology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .methodology-item {
+            text-align: left;
+        }
+
+        .methodology-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: #1a365d;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .methodology-item h3 {
+            color: #1a365d;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .methodology-item p {
+            color: #5a6c7d;
+            line-height: 1.7;
+        }
+
+        /* Learning Outcomes Section */
+        .outcomes {
+            padding: 90px 2rem;
+            background: #f7f9fc;
+        }
+
+        .outcomes-content {
+            max-width: 1000px;
+            margin: 3rem auto 0;
+        }
+
+        .outcome-category {
+            background: white;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .outcome-category h3 {
+            color: #1a365d;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .outcome-category ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .outcome-category li {
+            padding: 0.8rem 0;
+            color: #5a6c7d;
+            line-height: 1.7;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .outcome-category li:before {
+            content: "✓";
+            color: #c5a572;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* Research Section */
+        .research {
+            padding: 90px 2rem;
+            background: white;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .research-card {
+            background: #f7f9fc;
+            padding: 2.5rem;
+            border-radius: 8px;
+            border-top: 4px solid #c5a572;
+        }
+
+        .research-card h3 {
+            color: #1a365d;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .research-card p {
+            color: #5a6c7d;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .research-meta {
+            color: #7a8c9d;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a365d;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 60px;
+                flex-direction: column;
+                background: #667eea;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .methodology-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .research-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">EduLearn</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#methodology">Methodology</a></li>
+                <li><a href="#research">Research</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Advancing Educational Excellence Through Rigorous Academic Programs</h1>
+        <p>Fostering critical thinking, scholarly research, and intellectual development in a comprehensive learning environment designed for academic achievement</p>
+        <a href="#programs" class="cta-button">Explore Academic Programs</a>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="about">
+        <h2 class="section-title">Our Educational Philosophy</h2>
+        <p class="section-subtitle">Building a foundation for lifelong learning through evidence-based pedagogical approaches and comprehensive curriculum development</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Academic Rigor</h3>
+                <p>Our curriculum is developed through extensive educational research and aligned with international academic standards. We emphasize critical thinking, analytical reasoning, and scholarly discourse across all disciplines.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>Research-Based Learning</h3>
+                <p>Students engage in original research projects, developing methodological skills and contributing to their fields of study. We foster intellectual curiosity through hands-on investigation and empirical analysis.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🎓</div>
+                <h3>Expert Faculty</h3>
+                <p>Our distinguished faculty members hold advanced degrees from leading institutions and maintain active research programs. They bring both scholarly expertise and practical experience to the classroom.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Global Perspective</h3>
+                <p>We cultivate international awareness and cross-cultural competency through diverse curricula, collaborative projects, and engagement with global scholarly communities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="programs">
+        <h2 class="section-title">Academic Programs</h2>
+        <p class="section-subtitle">Comprehensive degree programs designed to develop specialized knowledge and professional competencies</p>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-image">💻</div>
+                <div class="course-content">
+                    <h3>Computer Science & Engineering</h3>
+                    <p>Comprehensive study of algorithms, data structures, software engineering, artificial intelligence, and systems architecture. Includes theoretical foundations and practical application development.</p>
+                    <div class="course-meta">
+                        <span class="course-duration">📅 4-Year Program</span>
+                        <span>🎓 Bachelor's Degree</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-image">📊</div>
+                <div class="course-content">
+                    <h3>Data Science & Analytics</h3>
+                    <p>Advanced training in statistical methods, machine learning, data visualization, and computational analysis. Emphasis on research methodology and predictive modeling techniques.</p>
+                    <div class="course-meta">
+                        <span class="course-duration">📅 2-Year Program</span>
+                        <span>🎓 Master's Degree</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-image">🎨</div>
+                <div class="course-content">
+                    <h3>Design & Human-Computer Interaction</h3>
+                    <p>Interdisciplinary program combining cognitive psychology, visual design theory, usability research, and interaction design principles. Focus on user-centered design methodologies.</p>
+                    <div class="course-meta">
+                        <span class="course-duration">📅 3-Year Program</span>
+                        <span>🎓 Bachelor's Degree</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>15,000+</h3>
+                <p>Active Students Enrolled</p>
+            </div>
+            <div class="stat-item">
+                <h3>450+</h3>
+                <p>Distinguished Faculty Members</p>
+            </div>
+            <div class="stat-item">
+                <h3>120+</h3>
+                <p>Academic Programs Offered</p>
+            </div>
+            <div class="stat-item">
+                <h3>87%</h3>
+                <p>Graduate Employment Rate</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section class="methodology" id="methodology">
+        <h2 class="section-title">Our Teaching Methodology</h2>
+        <p class="section-subtitle">A systematic approach to learning that integrates theory, practice, and critical inquiry</p>
+        <div class="methodology-grid">
+            <div class="methodology-item">
+                <div class="methodology-number">1</div>
+                <h3>Foundational Knowledge</h3>
+                <p>Students begin with comprehensive theoretical frameworks and fundamental principles in their chosen discipline, establishing a robust academic foundation through structured coursework and guided study.</p>
+            </div>
+            <div class="methodology-item">
+                <div class="methodology-number">2</div>
+                <h3>Applied Learning</h3>
+                <p>Theory is reinforced through laboratory work, case studies, and practical projects that simulate real-world challenges. Students develop problem-solving skills and professional competencies.</p>
+            </div>
+            <div class="methodology-item">
+                <div class="methodology-number">3</div>
+                <h3>Research & Analysis</h3>
+                <p>Advanced students engage in independent research, contributing original work to their fields. They learn to formulate hypotheses, design experiments, analyze data, and communicate findings effectively.</p>
+            </div>
+            <div class="methodology-item">
+                <div class="methodology-number">4</div>
+                <h3>Scholarly Discourse</h3>
+                <p>Through seminars, presentations, and peer review, students develop critical thinking and communication skills. They learn to evaluate arguments, synthesize information, and articulate complex ideas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Outcomes Section -->
+    <section class="outcomes">
+        <h2 class="section-title">Student Learning Outcomes</h2>
+        <p class="section-subtitle">Competencies and capabilities developed through our academic programs</p>
+        <div class="outcomes-content">
+            <div class="outcome-category">
+                <h3>🎯 Cognitive Skills</h3>
+                <ul>
+                    <li>Demonstrate mastery of discipline-specific knowledge and theoretical frameworks</li>
+                    <li>Apply critical thinking and analytical reasoning to complex problems</li>
+                    <li>Synthesize information from multiple sources to form coherent arguments</li>
+                    <li>Evaluate evidence and assess the validity of claims and methodologies</li>
+                </ul>
+            </div>
+            <div class="outcome-category">
+                <h3>🔬 Research Competencies</h3>
+                <ul>
+                    <li>Design and conduct original research following appropriate methodologies</li>
+                    <li>Collect, analyze, and interpret quantitative and qualitative data</li>
+                    <li>Identify gaps in existing literature and formulate research questions</li>
+                    <li>Present research findings through academic papers and presentations</li>
+                </ul>
+            </div>
+            <div class="outcome-category">
+                <h3>💼 Professional Development</h3>
+                <ul>
+                    <li>Demonstrate ethical reasoning and professional integrity in academic work</li>
+                    <li>Collaborate effectively in diverse teams and interdisciplinary projects</li>
+                    <li>Communicate technical concepts to both specialist and general audiences</li>
+                    <li>Adapt to new technologies and evolving professional practices</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section class="research" id="research">
+        <h2 class="section-title">Faculty Research & Publications</h2>
+        <p class="section-subtitle">Contributing to the advancement of knowledge through scholarly research</p>
+        <div class="research-grid">
+            <div class="research-card">
+                <h3>Computational Learning Theory</h3>
+                <p>Investigating the theoretical foundations of machine learning algorithms, including computational complexity, generalization bounds, and algorithmic efficiency in large-scale data processing.</p>
+                <p class="research-meta">Published in Journal of Computational Intelligence</p>
+            </div>
+            <div class="research-card">
+                <h3>Cognitive Psychology & Learning</h3>
+                <p>Examining cognitive processes underlying knowledge acquisition, memory formation, and skill development. Research applies findings to optimize instructional design and educational outcomes.</p>
+                <p class="research-meta">Published in Educational Psychology Review</p>
+            </div>
+            <div class="research-card">
+                <h3>Human-Computer Interaction</h3>
+                <p>Exploring user experience design principles, accessibility considerations, and the impact of interface design on cognitive load. Focus on developing evidence-based design guidelines.</p>
+                <p class="research-meta">Published in ACM Transactions on Computer-Human Interaction</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">Alumni Achievements</h2>
+        <p class="section-subtitle">Success stories from our distinguished graduates</p>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The rigorous academic training and research opportunities I received provided an excellent foundation for my doctoral studies. The faculty's mentorship was instrumental in shaping my research trajectory."</p>
+                <p class="testimonial-author">Dr. Sarah Mitchell</p>
+                <p class="testimonial-role">PhD Candidate, Stanford University</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The program's emphasis on both theoretical understanding and practical application prepared me exceptionally well for industry challenges. The analytical skills I developed continue to be invaluable in my career."</p>
+                <p class="testimonial-author">James Chen</p>
+                <p class="testimonial-role">Senior Data Scientist, Research Institute</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The interdisciplinary approach and collaborative research environment fostered critical thinking and problem-solving abilities that extend far beyond the classroom. It was truly transformative."</p>
+                <p class="testimonial-author">Dr. Elena Rodriguez</p>
+                <p class="testimonial-role">Assistant Professor, MIT</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 EduLearn. An Institution of Higher Learning. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                navLinks.classList.remove('active');
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
